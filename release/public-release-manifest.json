@@ -1,8 +1,8 @@
 {
   "schema_version": "ip-pic-public-release/v1",
   "name": "ip-pic",
-  "version": "0.3.0-rc.3",
-  "formal_structure_count": 13,
+  "version": "0.3.0-rc.4",
+  "formal_structure_count": 14,
   "compatibility_structure_count": 1,
   "render_style_count": 6,
   "delivery_modes": ["direct-integrated", "two-step-publish"],
@@ -23,9 +23,17 @@
     "preview_before_apply": true,
     "explicit_confirmation_required": true
   },
+  "article_coverage": {
+    "policy_version": "1.0.0",
+    "whole_article_requires_cover": true,
+    "cover_template": "custom-ip-wechat-cover-v1",
+    "cover_default_size": "1536x656",
+    "subsection_headings_including_html_h3": true,
+    "delivery_check_required": true
+  },
   "excluded_businesses": [
     "knowledge-card",
-    "cover",
+    "standalone-non-ip-cover",
     "poster",
     "note-system",
     "course-project",

@@ -54,6 +54,7 @@ def require_confirmed_selection(
     brief: dict[str, Any],
     *,
     project_style_id: str | None = None,
+    template_id: str | None = None,
 ) -> Selection | None:
     scene = str(brief.get("scene") or "").strip()
     if scene != "ip_article_illustration":
@@ -105,7 +106,10 @@ def require_confirmed_selection(
             )
     if source == "user-accepted-recommendation":
         actual = {**values, "style_variant_id": style}
-        if actual != RECOMMENDED:
+        recommended = dict(RECOMMENDED)
+        if template_id == "custom-ip-wechat-cover-v1":
+            recommended["canvas"] = "1536x656"
+        if actual != recommended:
             raise IPPicError("accepted recommendation does not match the published recommendation")
     return Selection(
         business_type=values["business_type"],

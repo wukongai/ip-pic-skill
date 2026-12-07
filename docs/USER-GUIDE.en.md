@@ -72,7 +72,7 @@ If the Agent can read your currently open Obsidian article:
 Use the same Ato to illustrate my currently open Obsidian article.
 ```
 
-The Agent analyzes the article and first tells you how many images it recommends and what each one expresses. After approval, it renders the set and shows every image. It should not illustrate every paragraph mechanically or ask you to write image prompts.
+The Agent first scans all article sections and subsections, plans one dedicated IP cover aligned with the article title plus body illustrations, and tells you how many images it recommends and what each one expresses. After approval, it renders the set and shows every image. It should not truncate later subsections or ask you to write image prompts; if you only want a partial illustration, just say so.
 
 For strict paragraph-by-paragraph review, say:
 

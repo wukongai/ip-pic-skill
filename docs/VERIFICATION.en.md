@@ -54,3 +54,7 @@ At every stage, ask the agent to preserve accepted results and retry only failed
 Provide the smallest public input, the agent and image-tool type, the chosen style/canvas/text mode, the failed image, and the expected versus actual result.
 
 Do not provide API keys, tokens, private routing configuration, unauthorized character images, or private identity information.
+
+## Whole-article WeChat coverage increment (0.3.0-rc.4)
+
+Adds one article-paired IP cover structure on top of the 13 existing formal structures, totaling 14 formal structures and one compatibility structure. Coverage planning, full heading/subsection scanning, and delivery checks are documented in [article-coverage.md](../references/article-coverage.md). Historical baseline and visual acceptance records remain tied to their original versions and are not upgraded as new real-image acceptance for this release.

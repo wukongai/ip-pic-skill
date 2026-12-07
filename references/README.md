@@ -11,6 +11,7 @@
 
 - [用户选择与 selection receipt](user-choice-flow.md)
 - [文章与关键帧工作流内核](workflow-kernel.md)
+- [公众号整篇封面与小节覆盖](article-coverage.md)
 - [构图家族与选择规则](composition-patterns.md)
 - [人物尺度、动作、表情、视线与姿态](character-performance.md)
 - [角色作用与动作约束](ip-role-and-action.md)

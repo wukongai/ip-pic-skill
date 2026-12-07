@@ -57,6 +57,16 @@ class ContentPlanningTests(unittest.TestCase):
             all(slot["source"]["selection_basis"] == "cognitive-anchor" for slot in slots)
         )
 
+    def test_long_article_retains_late_h3_without_eight_slot_truncation(self) -> None:
+        article = "# 长文主题\n" + "\n".join(
+            f"## 章节{i}\n第{i}章核心判断。" for i in range(1, 10)
+        )
+        article += "\n### 第十个独立二级小节\n需要独立配图说明的尾部论点。\n"
+        slots = plan_article_slots(article)
+        self.assertEqual(len(slots), 10)
+        self.assertEqual(slots[-1]["source"]["heading_level"], 3)
+        self.assertEqual(slots[-1]["content_outline"]["headline"], "第十个独立二级小节")
+
 
 if __name__ == "__main__":
     unittest.main()

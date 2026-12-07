@@ -1,0 +1,57 @@
+{
+  "id": "custom-ip-wechat-cover-v1",
+  "name": "公众号文章配套 IP 封面",
+  "description": "整篇公众号 IP 配图的独立封面；沿用已授权角色与风格，表达全文主题。",
+  "scene": "ip_article_illustration",
+  "size": "1536x656",
+  "aspect": "192:82",
+  "default_for_scene": false,
+  "aliases": [
+    "公众号文章配套 IP 封面"
+  ],
+  "render_strategy": "image_brief_to_prompt",
+  "reference_strategy": {
+    "type": "primary_reference",
+    "purpose_order": [
+      "identity",
+      "content",
+      "composition",
+      "style"
+    ]
+  },
+  "prompt_role": "你是文章 IP 封面设计师。用已授权固定角色和一个明确动作概括整篇文章的核心主张，设计独立横向封面。",
+  "default_mood": "成熟、明确、统一角色身份和已确认风格",
+  "content_contract": {
+    "input_slots": [
+      "content.headline",
+      "content.summary",
+      "content.points[]",
+      "visual.ip_profile"
+    ],
+    "copy_budget": {
+      "headline": "一个 6–14 字短标题，最多两行；不堆全文摘要。",
+      "points": "最多一条短补充。"
+    }
+  },
+  "layout": {
+    "main_scene": "固定 IP 与全文核心隐喻共同主导；为封面重新设计构图，不复用正文首图。",
+    "title": "direct-integrated 用可读中文短标题突出全文主张；two-step-publish 先留干净标题区，再由确定性后处理合成。",
+    "safe_zone": "脸、关键动作和标题在中央安全区域，四边至少 8% 留白，兼顾缩略图阅读。"
+  },
+  "style": {
+    "visual_style": "沿用已确认的 render-style-only profile；不改变角色身份。",
+    "typography": "中文标题清楚、语义断行、克制字重；仅对关键词作单条细线强调。"
+  },
+  "quality_gates": [
+    "封面单独生成或复用经明确验收的已有封面，不把正文首图当封面。",
+    "封面表达全文核心主题，不只解释某个小节。",
+    "与正文保持同一已授权角色和风格；短标题在缩略图可读。"
+  ],
+  "constraints": [
+    "独立横向封面，画布 1536x656。",
+    "保持 visual.ip_profile 的身份和连续性锚点。",
+    "direct-integrated 一次生成少量可读短字；two-step-publish 的 raw 保持无字。",
+    "不得生成二维码、假码、扫码文案、白底占位块、营销按钮、水印或无关 logo。"
+  ],
+  "negative_prompt": "密集正文,正文首图直接复用,小节标题冒充全文主题,未授权角色,乱码,二维码,占位框,水印,logo"
+}

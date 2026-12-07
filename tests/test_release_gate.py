@@ -69,7 +69,7 @@ class ReleaseGateTests(unittest.TestCase):
         report = verify_release(ROOT)
         self.assertEqual(report.errors, ())
         self.assertTrue(report.ok)
-        self.assertEqual(report.formal_templates, 13)
+        self.assertEqual(report.formal_templates, 14)
         self.assertEqual(report.compatibility_templates, 1)
         self.assertEqual(report.render_styles, 6)
 

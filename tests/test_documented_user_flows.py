@@ -102,6 +102,7 @@ class DocumentedUserFlowTests(unittest.TestCase):
             "Skill 安装目录",
             "metadata.version",
             "0.3.0-rc.3",
+            "0.3.0-rc.4",
             "临时检查位置",
             "安装名称保持",
             "全局 Skill",

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0-rc.4
+
+- Whole WeChat articles now plan one independent IP cover plus body illustrations; explicit partial requests keep their narrower scope.
+- Scan all heading levels, including pink-underlined HTML h3 subsections, before selecting slots; remove the legacy eight-slot truncation.
+- Preserve excluded/deferred sections with reasons and block complete delivery when a cover, selected subsection, real image, or visual approval receipt is missing.
+- Add a dedicated IP article-cover template (`custom-ip-wechat-cover-v1`) and share the portable coverage policy with Image Factory. Existing character, style, backend, and project-customization contracts remain intact.
+- This release freezes workflow and deterministic checks; it does not claim new image-generation or human visual acceptance evidence.
+
 ## 0.3.0-rc.3
 
 - Added a real project-local customization runtime for reusable private

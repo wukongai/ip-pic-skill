@@ -158,8 +158,8 @@ def verify_release(root: Path) -> ReleaseReport:
     style_registry = _load(root / "profiles" / "render-styles.json", errors)
     styles = style_registry.get("styles")
     styles = styles if isinstance(styles, list) else []
-    if formal != 13:
-        errors.append(f"formal template count must be 13, got {formal}")
+    if formal != 14:
+        errors.append(f"formal template count must be 14, got {formal}")
     if compatibility != 1:
         errors.append(f"compatibility template count must be 1, got {compatibility}")
     if len(styles) != 6:

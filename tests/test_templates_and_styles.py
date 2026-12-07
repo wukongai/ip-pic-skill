@@ -52,12 +52,12 @@ def _nested_keys(value: Any) -> set[str]:
 
 
 class TemplateAndStyleTests(unittest.TestCase):
-    def test_registry_has_thirteen_formal_and_one_compatibility_structure(self) -> None:
+    def test_registry_has_fourteen_formal_and_one_compatibility_structure(self) -> None:
         formal = list_templates(ROOT, formal_only=True)
         all_templates = list_templates(ROOT)
 
-        self.assertEqual(len(formal), 13)
-        self.assertEqual(len(all_templates), 14)
+        self.assertEqual(len(formal), 14)
+        self.assertEqual(len(all_templates), 15)
         self.assertEqual(
             [item for item in all_templates if item["classification"] == "compatibility"][0][
                 "id"

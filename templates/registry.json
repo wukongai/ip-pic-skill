@@ -1,8 +1,18 @@
 {
   "schema_version": "ip-template-registry/v1",
-  "formal_count": 13,
+  "formal_count": 14,
   "compatibility_count": 1,
   "templates": [
+    {
+      "id": "custom-ip-wechat-cover-v1",
+      "file": "custom-ip-wechat-cover-v1.json",
+      "scene": "ip_article_illustration",
+      "classification": "formal",
+      "default_for_scene": false,
+      "aliases": [
+        "公众号文章配套 IP 封面"
+      ]
+    },
     {
       "id": "custom-ip-handdrawn-article-v1",
       "file": "custom-ip-handdrawn-article-v1.json",

@@ -27,7 +27,8 @@
 | `selection.py` | 校验用户确认回执、业务类型、画布、风格和文字策略 | 静默选择默认值 |
 | `director.py` | 生成认知结构、动作、表演、尺度、朝向、裁切与批次轮换 | 选择后端或读取凭证 |
 | `styles.py` | 解析 6 个原版渲染风格并保证 `render-style-only` | 改变身份、scene、画布或文字策略 |
-| `templates.py` | 发现并校验 13 个正式结构与兼容结构 | 用风格词切换业务结构 |
+| `article_coverage.py` | 整篇文章独立封面规划、一级/二级标题全量扫描与交付回执检查 | 调用图片 API 或替代人工视觉 QA |
+| `templates.py` | 发现并校验 14 个正式结构与兼容结构 | 用风格词切换业务结构 |
 | `compiler.py` | 归一化 brief，合并正交层，编译 prompt 和 manifest | 调用图片 API |
 | `references.py` | 选择 primary、多参考、reference board 或候选 handoff | 上传无授权素材 |
 | `handoff.py` | 输出 provider-neutral 渲染合同 | 写 provider、model、凭证、重试或 fallback |
@@ -52,12 +53,12 @@
 - IP batch / content outline / final deliverable selection
 - 视频关键帧确定性文字层
 
-原版编译器中知识卡片、封面、海报、渠道路由、发布平台和私有运行时分支不进入公开仓。
+原版编译器中知识卡片、独立非 IP 封面、海报、渠道路由、发布平台和私有运行时分支不进入公开仓。
 
 ## 模板与风格
 
 - 结构模板保持原版字段与 prompt 语义；文件 id 允许将私人品牌前缀替换为中性 `ip-` 前缀。
-- 13 个正式结构来自原版 `SKILL.md` 表；另有一个未列入表但受回归测试保护的 top-card v5 兼容结构单独登记。
+- 14 个正式结构包含原版 `SKILL.md` 的 13 个结构以及 1 个整篇文章配套 IP 封面结构；另有一个受回归测试保护的 top-card v5 兼容结构单独登记。
 - 6 个可选渲染风格保持原版语义：`minimal-lineart`、`playful-craft`、`sticker-collage`、`expressive-handdrawn`、`pop-impact`、`art-print`。
 - 原版品牌 profile 与角色 style profile 不作为公开渲染风格；它们由公开角色 profile 与中性 editorial baseline 替换。
 

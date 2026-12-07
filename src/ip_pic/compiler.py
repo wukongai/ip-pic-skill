@@ -243,7 +243,12 @@ def compile_prompt(
         (
             "请生成一张用于二次扩展排版的无字原始视觉素材。只生成主体画面，不要生成任何文字、标题、字幕或标签。"
             if two_step or video_raw
-            else "请一次生成一张图文融合的 IP 正文配图。文字必须是画面中的少量短标题、标签或手写说明，与人物、物件和动作共同表达一个判断；不要生成长段落、文字墙或乱码。"
+            else (
+                "请一次生成一张图文融合的文章配套 IP 封面。"
+                if template.get("id") == "custom-ip-wechat-cover-v1"
+                else "请一次生成一张图文融合的 IP 正文配图。"
+            )
+            + "文字必须是画面中的少量短标题、标签或手写说明，与人物、物件和动作共同表达一个判断；不要生成长段落、文字墙或乱码。"
             if direct
             else "请生成一张可直接用于内容发布的中文图片素材。"
         ),
@@ -346,7 +351,12 @@ def compile_prompt(
                 *typography.direct_integrated_prompt_lines(),
                 "",
                 "【一次生成图文融合硬约束】",
-                "- 这是一次生成的正文配图，不进入二次标题带扩展；IP、物件、箭头和少量中文短标注必须组成一个整体画面。",
+                (
+                    "- 这是一次生成的文章配套 IP 封面，"
+                    if template.get("id") == "custom-ip-wechat-cover-v1"
+                    else "- 这是一次生成的正文配图，"
+                )
+                + "不进入二次标题带扩展；IP、物件、箭头和少量中文短标注必须组成一个整体画面。",
                 "- 只允许少量、短、清晰的中文标题或标签；不要生成长段摘要、密集说明、英文乱码或装饰性伪字。",
                 "- 所有文字必须服务于当前判断、流程或生意关系，并与人物动作和物件关系共同表达。",
             ]
@@ -540,6 +550,32 @@ def _manifest(
         extension = _text(brief["composition"].get("publish_extension"))
         if extension:
             publish_layout["extension_id"] = extension
+        if template.get("id") == "custom-ip-wechat-cover-v1":
+            # Cover output has its own confirmed canvas, independent of body presets.
+            width, height = (int(part) for part in size.split("x"))
+            publish_layout.update(preset="custom", width=width, height=height)
+            extension_id = publish_layout.get("extension_id")
+            cover_extension: dict[str, Any] = {}
+            if extension_id:
+                extension_path = (
+                    Path(__file__).resolve().parents[2]
+                    / "extensions/title-bands"
+                    / f"{extension_id}.json"
+                )
+                cover_extension = json.loads(
+                    extension_path.read_text(encoding="utf-8")
+                )
+            cover_extension.setdefault("canvas", {}).update(
+                title_band_ratio=0.48,
+                padding_y_ratio=0.025,
+            )
+            cover_extension.setdefault("typography", {}).update(
+                zone_kicker_ratio=0.16,
+                zone_headline_ratio=0.48,
+                zone_support_ratio=0.18,
+                zone_footer_ratio=0.12,
+            )
+            publish_layout["extension"] = cover_extension
         manifest["publish_layout"] = publish_layout
         manifest["delivery"] = {
             "mode": mode,
@@ -596,6 +632,7 @@ def compile_request(
     selection = require_confirmed_selection(
         root,
         brief,
+        template_id=template.get("id"),
         project_style_id=(
             project_style_id if isinstance(project_style_id, str) else None
         ),

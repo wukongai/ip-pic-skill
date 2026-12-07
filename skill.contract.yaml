@@ -16,7 +16,7 @@ triggers:
   use_when:
     - 用户要求 IP 配图、自定义角色配图、文章人物插画或 IP 静态关键帧。
   do_not_use_when:
-    - 用户要求知识卡片、封面、海报、笔记系统或内容发布平台业务。
+    - 用户要求知识卡片、独立非 IP 封面、海报、笔记系统或内容发布平台业务。
 
 inputs:
   - name: image_brief
@@ -45,6 +45,12 @@ inputs:
     required: false
 
 outputs:
+  - name: article_coverage_plan
+    type: ip-article-plan/v1
+    required: false
+  - name: article_delivery_check
+    type: ip-article-delivery-check/v1
+    required: false
   - name: selection_receipt
     type: selection-receipt/v1
     required: true
@@ -173,6 +179,9 @@ state:
       when: 自动 QA 与用户真实看图均通过。
 
 scripts:
+  - path: scripts/plan_article_illustrations.py
+    required_flags:
+      - --article
   - path: scripts/manage_ip_pic_project.py
     required_flags:
       - plan-create

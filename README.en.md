@@ -69,7 +69,7 @@ Keep accepted images and retry only failed items.
 - 16:9, 1:1, 3:4, 9:16, and custom canvases;
 - one-step integrated image and Chinese text, or a text-free image followed by stable Chinese title composition;
 - original heavy Chinese display type, two blue text levels, and one emphasis line;
-- one image for short content and continuous multi-image article sets;
+- one image for short content, continuous multi-image article sets, and an article-paired IP cover;
 - square, landscape, and portrait static video keyframes;
 - character continuity, retries, and per-image approval;
 - confirmed project-local characters, personal styles, director presets, immutable versions, and rollback.
@@ -78,7 +78,7 @@ For one-pass integrated text, the original visual contract uses heavy, upright C
 
 ## Scope
 
-IP Pic does not create knowledge cards, covers, posters, animations, lip sync, voiceover, video edits, or publishing-platform content. It does not manage Obsidian; a host Agent may read a Markdown article that the user provides and pass its content to IP Pic.
+IP Pic does not create knowledge cards, standalone non-IP covers, posters, animations, lip sync, voiceover, video edits, or publishing-platform content. It does not manage Obsidian; a host Agent may read a Markdown article that the user provides and pass its content to IP Pic.
 
 ## Safety and license
 
